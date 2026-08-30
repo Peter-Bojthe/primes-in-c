@@ -1,0 +1,7 @@
+﻿primes.dll
+test.exe
+.venv/
+__pycache__/
+*.pyc
+.idea/
+*.iml
