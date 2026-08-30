@@ -1,6 +1,6 @@
 # primes-in-c
 
-A C-accelerated prime counter, orchestrated from Python — built to learn the
+A C-accelerated prime counter, orchestrated from Python, built to learn the
 compile-to-shared-library, call-from-Python pattern, then extended into a
 parallel scaling study with OpenMP.
 
@@ -16,8 +16,8 @@ to **~403x** (0.55s vs 221s, counting primes below ten million).
 
 ![Scaling chart](scaling.png)
 
-Speedup levels off well short of linear — 91% efficiency at 2 threads,
-dropping to 61% at 8 — consistent with Amdahl's Law and, likely, 4
+Speedup levels off well short of linear 91% efficiency at 2 threads,
+dropping to 61% at 8 consistent with Amdahl's Law and, likely, 4
 physical cores shared via hyperthreading past that point.
 
 ## Notable bugs found and fixed along the way
@@ -25,10 +25,10 @@ physical cores shared via hyperthreading past that point.
   perfect-square composites like 9 due to an incorrect inner-loop bound.
 - **A race condition**: naively parallelizing the counting loop with
   `#pragma omp parallel for` corrupted the result via lost updates on a
-  shared, unprotected accumulator — fixed with `reduction(+:count)`.
+  shared, unprotected accumulator, fixed with `reduction(+:count)`.
 - **Load imbalance**: default OpenMP scheduling handed one thread almost
   entirely cheap small numbers and another almost entirely expensive large
-  ones — a 2.8x imbalance in measured workload. `schedule(static, 1)`
+  ones, a 2.8x imbalance in measured workload. `schedule(static, 1)`
   (round-robin instead of contiguous blocks) brought that down to
   effectively perfect balance.
 
@@ -40,5 +40,5 @@ python main.py
 
 ## What this was for
 A first project in bridging compiled and interpreted languages, and an
-introduction to shared-memory parallelism — race conditions, reductions,
-scheduling — as groundwork for high-performance and research computing.
+introduction to shared-memory parallelism, race conditions, reductions,
+scheduling, as groundwork for high-performance and research computing.
